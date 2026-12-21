@@ -24,7 +24,7 @@ function About() {
   return (
     <section
       id="about"
-      className="relative flex min-h-[80vh] items-center justify-center overflow-hidden bg-[#11100F] px-6 py-20 md:px-12"
+      className="relative flex items-center justify-center overflow-hidden bg-[#11100F] px-5 py-12 sm:px-6 sm:py-16 md:px-12 lg:py-20"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute -left-32 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-bronze/10 blur-[130px]" />
@@ -32,9 +32,9 @@ function About() {
       <div className="pointer-events-none absolute -right-32 bottom-0 h-72 w-72 rounded-full bg-bronze/5 blur-[120px]" />
 
       <motion.div
-        initial={{ opacity: 0, y: 35 }}
+        initial={{ opacity: 1, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.9, ease: "easeOut" }}
         className="relative z-10 mx-auto w-full max-w-[1100px]"
       >
@@ -65,14 +65,14 @@ function About() {
         </p>
 
         {/* Professional Highlights */}
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-8 md:mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {highlights.map((item, index) => {
             const Icon = item.icon;
 
             return (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 1, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{
@@ -101,7 +101,7 @@ function About() {
         </div>
 
         {/* Bottom tagline */}
-        <div className="mt-10 flex flex-col items-center gap-4">
+        <div className="mt-7 md:mt-10 flex flex-col items-center gap-4">
           <div className="h-px w-16 bg-bronze/60" />
 
           <p className="text-center text-[10px] uppercase tracking-[0.3em] text-muted">

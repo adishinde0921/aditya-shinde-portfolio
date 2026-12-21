@@ -3,7 +3,7 @@ function SocialLinks() {
   return (
     <section
       id="social"
-      className="relative w-full bg-surface px-6 py-10 md:px-12"
+      className="relative w-full bg-surface px-5 py-8 sm:px-6 sm:py-10 md:px-12"
     >
       <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
 
@@ -19,7 +19,7 @@ function SocialLinks() {
           href="https://www.linkedin.com/in/aditya-shinde-7aa974290/"
           target="_blank"
           rel="noopener noreferrer"
-          className="group rounded-2xl border border-bronze/25 bg-white/[0.02] p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-bronze/[0.05]"
+          className="group rounded-2xl border border-bronze/25 bg-white/[0.02] p-4 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-bronze/[0.05]"
         >
           <div className="flex flex-col gap-3">
             <div className="flex h-6 w-6 items-center justify-center rounded-sm bg-ivory text-sm font-bold text-night transition-transform duration-300 group-hover:scale-110">
@@ -42,7 +42,7 @@ function SocialLinks() {
           href="https://github.com/adishinde0921"
           target="_blank"
           rel="noopener noreferrer"
-          className="group rounded-2xl border border-bronze/25 bg-white/[0.02] p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-bronze/[0.05]"
+          className="group rounded-2xl border border-bronze/25 bg-white/[0.02] p-4 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-bronze/[0.05]"
         >
           <div className="flex flex-col gap-3">
             <div className="flex h-6 w-6 items-center justify-center rounded-full border border-ivory text-xs font-bold text-ivory transition-transform duration-300 group-hover:scale-110">
@@ -62,10 +62,10 @@ function SocialLinks() {
 
         {/* Instagram Card */}
         <a
-          href="https://www.instagram.com/_adi_2060?dlrf=MTlxdDFqYWtseHc1NQ=="
+          href="https://www.instagram.com/_adi_2060/"
           target="_blank"
           rel="noopener noreferrer"
-          className="group rounded-2xl border border-bronze/25 bg-white/[0.02] p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-bronze/[0.05]"
+          className="group rounded-2xl border border-bronze/25 bg-white/[0.02] p-4 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-bronze/[0.05]"
         >
           <div className="flex flex-col gap-3">
             {/* Instagram Logo */}

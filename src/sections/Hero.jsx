@@ -12,7 +12,7 @@ function Hero() {
   return (
     <section
       id="home"
-      className="night-background relative isolate min-h-screen overflow-hidden px-5 pb-8 pt-8 sm:px-8 md:px-12 md:pt-10"
+      className="night-background relative isolate overflow-hidden px-5 pb-6 pt-6 sm:px-8 md:px-12 md:pt-10"
     >
       {/* BACKGROUND GLOW */}
       <div className="pointer-events-none absolute left-1/2 top-1/4 -z-10 h-64 w-64 -translate-x-1/2 rounded-full bg-bronze/10 blur-[100px] sm:h-96 sm:w-96 sm:blur-[130px]" />
@@ -30,7 +30,7 @@ function Hero() {
       </motion.div>
 
       {/* PORTRAIT + NAME COMPOSITION */}
-      <div className="relative isolate mx-auto -mt-1 h-[390px] w-full max-w-[1400px] sm:mt-0 sm:h-[480px] md:h-[560px] lg:h-[620px]">
+      <div className="relative isolate mx-auto -mt-1 h-[390px] w-full max-w-[1400px] sm:mt-0 sm:h-[480px] md:h-[560px] lg:h-[620px] hero-composition">
 
         {/* LAYER 1: NAME BEHIND PORTRAIT */}
         <svg
@@ -105,7 +105,7 @@ function Hero() {
             fontWeight="900"
             letterSpacing="-8"
             fill="none"
-            stroke="#58514a"
+            stroke="#AC8968"
             strokeWidth="2"
             mask="url(#portrait-alpha-mask)"
           >
@@ -126,9 +126,9 @@ function Hero() {
             Hello, I am Aditya
           </p>
 
-          <h2 className="font-display text-2xl italic leading-tight text-ivory sm:text-3xl md:text-4xl">
+          <h1 className="font-display text-2xl italic leading-tight text-ivory sm:text-3xl md:text-4xl">
             I build digital experiences.
-          </h2>
+          </h1>
 
           <p className="mt-3 max-w-md text-xs leading-6 text-muted sm:text-sm sm:leading-7">
             Computer Engineering graduate passionate about
@@ -137,7 +137,7 @@ function Hero() {
         </div>
 
         <a
-          href="#projects"
+          href="#experience"
           className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-full border border-bronze/50 px-5 py-3 text-[10px] uppercase tracking-wider text-ivory transition-all duration-300 hover:bg-bronze hover:text-night sm:px-6 sm:text-xs"
         >
           Explore my work
@@ -149,7 +149,7 @@ function Hero() {
       </motion.div>
 
       {/* SCROLL INDICATOR */}
-      <div className="relative z-40 mt-10 flex items-center justify-center gap-3 text-muted sm:mt-12">
+      <div className="relative z-40 mb-5 mt-6 flex items-center justify-center gap-3 text-muted sm:mt-10">
         <ArrowDown size={15} />
         <span className="text-[9px] uppercase tracking-[0.25em] sm:text-[10px]">
           Scroll to explore
