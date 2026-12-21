@@ -1,5 +1,4 @@
 
-import { motion } from "motion/react";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -11,23 +10,18 @@ function FinalFooter() {
 
   const EMAIL = "adishinde0921@gmail.com";
 
-  const hireMeLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=Job%20Opportunity`;
+  const hireMeLink = `mailto:${EMAIL}?subject=Job%20Opportunity`;
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-surface px-6 pb-8 pt-16 md:px-12">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-surface px-5 pb-6 pt-10 sm:px-6 md:px-12 md:pt-16">
 
       <div className="mx-auto max-w-[1200px]">
 
         {/* TOP FOOTER */}
-        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
+        <div className="flex flex-col justify-between gap-7 md:gap-10 md:flex-row md:items-start">
 
           {/* BRAND */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <div>
             <a
               href="#home"
               className="font-heading text-3xl font-black tracking-tighter text-ivory"
@@ -40,7 +34,7 @@ function FinalFooter() {
               Passionate about building modern web applications and
               meaningful digital experiences.
             </p>
-          </motion.div>
+          </div>
 
           {/* QUICK LINKS */}
           <div>
@@ -66,8 +60,6 @@ function FinalFooter() {
 
               <a
                 href={hireMeLink}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="group flex items-center gap-3 text-sm text-muted transition-colors hover:text-bronze"
               >
                 <Mail size={17} />
@@ -115,7 +107,7 @@ function FinalFooter() {
         </div>
 
         {/* DIVIDER */}
-        <div className="my-12 border-t border-white/10" />
+        <div className="my-7 md:my-12 border-t border-white/10" />
 
         {/* BOTTOM FOOTER */}
         <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">

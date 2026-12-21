@@ -1,4 +1,5 @@
 
+import { MotionConfig } from "motion/react";
 import Navbar from "./components/Navbar";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
@@ -10,6 +11,7 @@ import FinalFooter from "./components/FinalFooter"
 
 function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <main className="min-h-screen bg-night">
       <Navbar />
       <Hero />
@@ -19,6 +21,7 @@ function App() {
       <Contact />
       <FinalFooter />
     </main>
+    </MotionConfig>
   );
 }
 

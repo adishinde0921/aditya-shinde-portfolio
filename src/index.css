@@ -106,3 +106,20 @@ a {
     @apply w-fit text-sm text-muted transition-colors duration-300 hover:text-bronze;
   }
 }
+
+/* Content follows its natural height, including on tall portrait phones. */
+@media (max-width: 639px) {
+  .hero-composition {
+    height: clamp(245px, 82vw, 390px);
+  }
+  #home .hero-composition img {
+    width: 76%;
+  }
+}
+:where(a, button, input, textarea):focus-visible {
+  outline: 2px solid #AC8968;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

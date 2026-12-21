@@ -1,5 +1,6 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { EMPTY_CONTACT, isConfigured, isValidContact, normalizeContact, sendContact } from "../lib/contact.js";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -10,50 +11,78 @@ import {
 } from "lucide-react";
 
 function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState(EMPTY_CONTACT);
 
   const EMAIL = "adishinde0921@gmail.com";
+  const formId = (import.meta.env.VITE_FORMSPREE_FORM_ID || "").trim();
+  const configured = isConfigured(formId);
+  const [status, setStatus] = useState({ kind: "idle", message: "" });
+  const submitting = useRef(false);
+  const directEmailLink = `mailto:${EMAIL}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(
+    `${formData.message}\n\nRegards,\n${formData.name}\n${formData.email}`
+  )}`;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
 
+    if (!submitting.current) setStatus({ kind: "idle", message: "" });
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    const gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(
-      formData.subject
-    )}&body=${encodeURIComponent(
-      `Hello Aditya,\n\n${formData.message}\n\nRegards,\n${formData.name}\n${formData.email}`
-    )}`;
-
-    window.open(gmailLink, "_blank", "noopener,noreferrer");
+    if (submitting.current) return;
+    const data = normalizeContact(formData);
+    const honeypot = new FormData(e.currentTarget).get("_gotcha");
+    if (honeypot) {
+      setStatus({ kind: "error", message: "Unable to submit. Please try again." });
+      return;
+    }
+    if (!isValidContact(data)) {
+      setStatus({ kind: "error", message: "Please enter a valid name, email, subject and message (at least 5 characters)." });
+      return;
+    }
+    if (!configured) {
+      setStatus({ kind: "error", message: "Direct message delivery is not configured yet. Use the email link below to send your message." });
+      return;
+    }
+    submitting.current = true;
+    setStatus({ kind: "sending", message: "Sending your message…" });
+    try {
+      const result = await sendContact(formId, data);
+      if (result === "accepted") {
+        setFormData(EMPTY_CONTACT);
+        setStatus({ kind: "success", message: "Thank you! Your message has been submitted successfully." });
+      } else {
+        const message = result === "rate-limited"
+          ? "Too many messages. Please wait before trying again."
+          : result === "unconfirmed"
+            ? "Unable to confirm delivery. Please check your connection or use the email link below."
+            : "Your message couldn't be sent. Please try again or use the email link below.";
+        setStatus({ kind: "error", message });
+      }
+    } finally {
+      submitting.current = false;
+    }
   };
 
   return (
     <section
       id="contact"
-      className="relative w-full overflow-hidden bg-night px-6 py-24 md:px-12 lg:py-32"
+      className="relative w-full overflow-hidden bg-night px-5 py-12 sm:px-6 sm:py-16 md:px-12 lg:py-24"
     >
       <div className="mx-auto max-w-[1200px]">
 
         {/* SECTION HEADING */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 1, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-16"
+          className="mb-8 md:mb-12"
         >
           <p className="mb-4 text-xs uppercase tracking-[0.3em] text-bronze">
             04 — GET IN TOUCH
@@ -73,15 +102,15 @@ function Contact() {
         </motion.div>
 
         {/* CONTACT CONTENT */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16">
 
           {/* LEFT SIDE */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 1, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="flex flex-col justify-between"
+            className="flex flex-col justify-start"
           >
             <div>
               <p className="mb-6 text-xs uppercase tracking-[0.25em] text-muted">
@@ -89,10 +118,8 @@ function Contact() {
               </p>
 
               <a
-                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 text-lg text-ivory transition-colors hover:text-bronze sm:text-xl"
+                href={`mailto:${EMAIL}`}
+                className="group inline-flex max-w-full flex-wrap items-center gap-2 break-all text-base text-ivory transition-colors hover:text-bronze sm:text-xl"
               >
                 <Mail size={22} className="text-bronze" />
                 {EMAIL}
@@ -103,7 +130,7 @@ function Contact() {
               </a>
             </div>
 
-            <div className="mt-16 border-t border-white/10 pt-6">
+            <div className="mt-8 border-t border-white/10 pt-6">
               <p className="text-xs uppercase tracking-[0.25em] text-muted">
                 Current Status
               </p>
@@ -125,11 +152,12 @@ function Contact() {
           {/* RIGHT SIDE - CONTACT FORM */}
           <motion.form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 1, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="rounded-3xl border border-bronze/20 bg-surface p-6 sm:p-8"
+            className="min-w-0 rounded-3xl border border-bronze/20 bg-surface p-5 sm:p-8"
+            aria-busy={status.kind === "sending"}
           >
             <h3 className="mb-8 font-heading text-2xl font-semibold text-ivory">
               Send a Message
@@ -150,11 +178,15 @@ function Contact() {
                   id="name"
                   type="text"
                   name="name"
+                  minLength={2}
+                  maxLength={100}
+                  autoComplete="name"
+                  readOnly={status.kind === "sending"}
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Enter your name"
                   required
-                  className="w-full bg-transparent text-sm text-ivory outline-none placeholder:text-muted/60"
+                  className="min-w-0 w-full bg-transparent text-base sm:text-sm text-ivory outline-none placeholder:text-muted/60"
                 />
               </div>
             </div>
@@ -174,11 +206,15 @@ function Contact() {
                   id="email"
                   type="email"
                   name="email"
+                  minLength={3}
+                  maxLength={254}
+                  autoComplete="email"
+                  readOnly={status.kind === "sending"}
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Enter your email"
                   required
-                  className="w-full bg-transparent text-sm text-ivory outline-none placeholder:text-muted/60"
+                  className="min-w-0 w-full bg-transparent text-base sm:text-sm text-ivory outline-none placeholder:text-muted/60"
                 />
               </div>
             </div>
@@ -198,11 +234,15 @@ function Contact() {
                   id="subject"
                   type="text"
                   name="subject"
+                  minLength={2}
+                  maxLength={150}
+                  autoComplete="off"
+                  readOnly={status.kind === "sending"}
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="What is this about?"
                   required
-                  className="w-full bg-transparent text-sm text-ivory outline-none placeholder:text-muted/60"
+                  className="min-w-0 w-full bg-transparent text-base sm:text-sm text-ivory outline-none placeholder:text-muted/60"
                 />
               </div>
             </div>
@@ -219,29 +259,44 @@ function Contact() {
               <textarea
                 id="message"
                 name="message"
+                  minLength={5}
+                  maxLength={3000}
+                  autoComplete="off"
+                  readOnly={status.kind === "sending"}
                 rows="4"
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Write your message here..."
                 required
-                className="w-full resize-none border-b border-white/15 bg-transparent py-3 text-sm text-ivory outline-none transition-colors placeholder:text-muted/60 focus:border-bronze"
+                className="w-full resize-none border-b border-white/15 bg-transparent py-3 text-base sm:text-sm text-ivory outline-none transition-colors placeholder:text-muted/60 focus:border-bronze"
               />
             </div>
 
+            <div hidden aria-hidden="true">
+              <label htmlFor="website-check">Leave blank</label>
+              <input id="website-check" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
             {/* SUBMIT BUTTON */}
             <button
               type="submit"
-              className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-bronze px-6 py-4 text-sm font-semibold uppercase tracking-wider text-night transition-all duration-300 hover:bg-ivory"
+              disabled={status.kind === "sending"}
+              className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-bronze px-6 py-4 text-sm font-semibold uppercase tracking-wider text-night transition-all duration-300 hover:bg-ivory disabled:cursor-wait disabled:opacity-60"
             >
-              Send Message
+              {status.kind === "sending" ? "Sending…" : "Send Message"}
               <Send
                 size={17}
                 className="transition-transform group-hover:translate-x-1"
               />
             </button>
 
-            <p className="mt-4 text-center text-xs text-muted">
-              Your email application will open with your message ready.
+            {status.message && (
+              <p role={status.kind === "error" ? "alert" : "status"} className={`mt-4 text-center text-sm ${status.kind === "error" ? "text-red-300" : status.kind === "success" ? "text-green-300" : "text-muted"}`}>
+                {status.message}
+              </p>
+            )}
+            <p className="mt-4 text-center text-xs leading-relaxed text-muted">
+              {configured ? "Your details are submitted via Formspree to contact Aditya." : "Direct delivery is not configured yet."}{" "}
+              <a href={directEmailLink} className="text-bronze underline underline-offset-4">Use your email app instead</a>.
             </p>
           </motion.form>
         </div>
